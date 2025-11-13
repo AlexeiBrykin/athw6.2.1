@@ -14,6 +14,7 @@ public class Tests {
     OrderInfo oi = new OrderInfo();
     @BeforeEach
     public void setUp() {
+        Configuration.pageLoadTimeout = 35000;
         Configuration.browserSize = "1920x1080"; // Конкретный размер вместо fullscreen
     }
 
