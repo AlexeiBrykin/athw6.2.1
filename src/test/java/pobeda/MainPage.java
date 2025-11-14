@@ -3,7 +3,6 @@ package pobeda;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
-import org.junit.Assert;
 
 import java.time.Duration;
 
@@ -15,6 +14,7 @@ public class MainPage {
     private final SelenideElement logo = $x("//*[@id=\"__next\"]/div[2]/header/div/a[1]/img");
     private final SelenideElement informationButton = $x("//*[@id=\"__next\"]/div[2]/header/div/div/div[1]/div[1]/a[1]");
     private final SelenideElement popUp = $x("//*[@id=\"__next\"]/div[2]/header/div/div/div[3]/div");
+    private final SelenideElement popUpFail = $x("//*[@id=\"fail\"]");
     private final SelenideElement flightPrepare = $x("//*[@id=\"__next\"]/div[2]/header/div/div/div[3]/div/div/div/div[1]/a");
     private final SelenideElement usefulInfo = $x("//*[@id=\"__next\"]/div[2]/header/div/div/div[3]/div/div/div/div[2]/a");
     private final SelenideElement about = $x("//*[@id=\"__next\"]/div[2]/header/div/div/div[3]/div/div/div/div[3]/a");
@@ -29,9 +29,9 @@ public class MainPage {
     @Step("Open main page")
     public MainPage open() {
         Selenide.open("https://www.flypobeda.ru/");
-        Assert.assertTrue(title.exists());
-        Assert.assertEquals("Авиакомпания «Победа» - купить авиабилеты онлайн, " +
-                "дешёвые билеты на самолёт, прямые и трансферные рейсы с пересадками", $("title").getAttribute("textContent"));
+        title.shouldBe();
+        title.shouldHave(attribute("text", "Авиакомпания «Победа» - " +
+                "купить авиабилеты онлайн, дешёвые билеты на самолёт, прямые и трансферные рейсы с пересадками"));
         logo.shouldBe(visible);
         return this;
     }
@@ -60,5 +60,11 @@ public class MainPage {
     @Step("Go to Booking Management page")
     public void clickBookingManagement(){
         bookingManagement.scrollTo().shouldBe(clickable).click();
+    }
+
+    @Step("Open popup (should fail)")
+    public void chekPopupFail() {
+        informationButton.hover();
+        popUpFail.shouldBe(visible, Duration.ofSeconds(10));
     }
 }

@@ -1,6 +1,7 @@
 package pobeda;
 
 import com.codeborne.selenide.SelenideElement;
+import io.qameta.allure.Flaky;
 import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Condition.*;
@@ -18,6 +19,7 @@ public class OrderInfo {
         return this;
     }
 
+    @Flaky
     @Step("Get order error")
     public void getErrorMessage(){
         policyCheckbox.shouldBe().click();

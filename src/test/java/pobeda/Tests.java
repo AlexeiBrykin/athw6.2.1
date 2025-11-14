@@ -2,7 +2,6 @@
 package pobeda;
 
 import com.codeborne.selenide.Configuration;
-import com.codeborne.selenide.Selenide;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -29,6 +28,7 @@ public class Tests {
     public void checkMainPageVisual() {
         mp.open();
         mp.chekPopup();
+        mp.chekPopupFail();
     }
 
     @Test
