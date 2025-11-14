@@ -2,6 +2,7 @@ package pobeda;
 
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
+import io.qameta.allure.Step;
 import org.junit.Assert;
 
 import java.time.Duration;
@@ -25,6 +26,7 @@ public class MainPage {
     private final SelenideElement departureDateFrame = $x("//*[@id=\"__next\"]/div[2]/main/div/div[2]/div[2]/div[2]/div[2]/form/div/div[1]/div/div[2]/div[1]/div/div[1]/div");
     private final SelenideElement bookingManagement = $x("//*[@id=\"__next\"]/div[2]/footer/div/div[1]/div[1]/div[3]");
 
+    @Step("Open main page")
     public MainPage open() {
         Selenide.open("https://www.flypobeda.ru/");
         Assert.assertTrue(title.exists());
@@ -34,6 +36,7 @@ public class MainPage {
         return this;
     }
 
+    @Step("Open popup")
     public void chekPopup() {
         informationButton.hover();
         popUp.shouldBe(visible, Duration.ofSeconds(10));
@@ -42,6 +45,8 @@ public class MainPage {
         about.shouldBe(visible).shouldHave(text("О компании"));
     }
 
+
+    @Step("Failed search")
     public void chekSearchFrameColor() {
         searchPanel.shouldBe(visible, Duration.ofSeconds(10));
         searchFieldDeparture.click();
@@ -52,6 +57,7 @@ public class MainPage {
         departureDateFrame.shouldHave(cssValue("border-color", "rgb(213, 0, 98)"));
     }
 
+    @Step("Go to Booking Management page")
     public void clickBookingManagement(){
         bookingManagement.scrollTo().shouldBe(clickable).click();
     }

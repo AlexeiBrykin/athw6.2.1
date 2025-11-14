@@ -2,11 +2,8 @@ package pobeda;
 
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
-import org.junit.Assert;
+import io.qameta.allure.Step;
 
-import java.time.Duration;
-
-import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
 public class BookingManagement {
@@ -14,6 +11,7 @@ public class BookingManagement {
     private final SelenideElement bookingNumber = $x("//*[@id=\"__next\"]/div[2]/main/div[3]/div[1]/form/div/div[2]/div/div/input");
     private final SelenideElement searchButton = $x("//*[@id=\"__next\"]/div[2]/main/div[3]/div[1]/form/div/div[3]/button");
 
+    @Step("Open Booking Management")
     public BookingManagement open() {
         clientNameField.shouldBe();
         bookingNumber.shouldBe();
@@ -21,6 +19,7 @@ public class BookingManagement {
         return this;
     }
 
+    @Step("Provide fake data")
     public void checkBookingFail(){
         clientNameField.sendKeys("Qwerty");
         bookingNumber.sendKeys("XXXXXX");
